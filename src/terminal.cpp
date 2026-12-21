@@ -28,14 +28,14 @@ TerminalSize get_terminal_size()
 }
 
 // clang-format off
-constexpr char ASCII_COLON[7][8]{
-    "  ___  ", 
-    " |   | ", 
-    " |___| ", 
-    "  ___  ", 
-    " |   | ", 
-    " |___| ", 
-    "       ", 
+constexpr char ASCII_COLON[7][10]{
+    "   ___   ", 
+    "  |   |  ", 
+    "  |___|  ", 
+    "   ___   ", 
+    "  |   |  ", 
+    "  |___|  ", 
+    "         ", 
 };
 
 constexpr char ASCII_0[7][10]{
@@ -48,14 +48,14 @@ constexpr char ASCII_0[7][10]{
     "|_______|",
 };
 
-constexpr char ASCII1[7][8]{
-    " ____  ",
-    "|    | ",
-    " |   | ", 
-    " |   | ",
-    " |   | ",
-    " |   | ",
-    " |___| ",
+constexpr char ASCII1[7][10]{
+    "  ____   ",
+    " |    |  ",
+    "  |   |  ", 
+    "  |   |  ",
+    "  |   |  ",
+    "  |   |  ",
+    "  |___|  ",
 };
 
 constexpr char ASCII2[7][10] {
@@ -69,7 +69,7 @@ constexpr char ASCII2[7][10] {
 };
 
 constexpr char ASCII3[7][10] {
-    " _______",
+    " _______ ",
     "|       |",
     "|___    |",
     " ___|   |",

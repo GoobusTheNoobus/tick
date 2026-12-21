@@ -1,0 +1,36 @@
+
+name: Build macOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    strategy:
+      matrix:
+        arch: [arm64, x86_64]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          clang++ -std=c++20 -O2 \
+            -arch ${{ matrix.arch }} \
+            src/*.cpp \
+            -o tick
+
+      - name: Package
+        run: |
+          tar -czf tick-macos-${{ matrix.arch }}.tar.gz tick
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tick-macos-${{ matrix.arch }}
+          path: tick-macos-${{ matrix.arch }}.tar.gz

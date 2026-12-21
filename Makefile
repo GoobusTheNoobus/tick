@@ -4,7 +4,7 @@
 
 # set variables 
 
-CXX := g++
+CXX := clang++
 CXXFLAGS := -std=c++20 -Wall -Wextra -MMD -MP -O0 -g 
  
 SRC := $(wildcard src/*.cpp)

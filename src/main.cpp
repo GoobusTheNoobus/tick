@@ -31,8 +31,13 @@ int main(int argc, char *argv[])
 
     if (options.help)
     {
-        std::cout << "tick is a minimal terminal timer utility for working.\n";
-        std::cout << "i made it instead of doing my homework.\n";
+        std::cout << "Tick is a minimal terminal timer utility for working.\n";
+        std::cout << "I made it instead of doing my homework.\n\n";
+        std::cout << "Usage: " << argv[0] << " <minutes> [OPTIONS]\n\n";
+        std::cout << "Options:\n";
+        std::cout << "--help, -h               print this help message\n";
+        std::cout << "--version, -v            print the version\n\n";
+        std::cout << "Ok that's basically it bye! :D\n";
         return EXIT_SUCCESS;
     }
 
