@@ -23,6 +23,12 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    if (options.version)
+    {
+        std::cout << VERSION << std::endl;
+        return EXIT_SUCCESS;
+    }
+
     if (options.help)
     {
         std::cout << "tick is a minimal terminal timer utility for working.\n";
