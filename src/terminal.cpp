@@ -2,6 +2,7 @@
 #include <chrono>
 #include <cstddef>
 #include <iostream>
+#include <iterator>
 #include <sstream>
 #include <string>
 #include <sys/ioctl.h>
@@ -15,7 +16,7 @@ namespace
 
 struct TerminalSize
 {
-    size_t row, col;
+    size_t rows, cols;
 };
 
 TerminalSize get_terminal_size()
@@ -149,7 +150,7 @@ void TerminalTimer::start()
     while (lifetime_s > 0)
     {
         // clear every tick
-        std::cout << CLEAR_TERMINAL << std::flush;
+        std::cout << CLEAR_TERMINAL << CLEAR_SCROLLBACK << std::flush;
 
         if (interrupted)
         {
@@ -237,9 +238,15 @@ void TerminalTimer::start()
             }
         }
 
+        TerminalSize term_size = get_terminal_size();
+
+        std::cout << std::string(term_size.rows / 2 - 3, '\n');
+
         for (const std::string &row : rows)
         {
-            std::cout << row << std::endl;
+            std::cout << std::string(
+                             term_size.cols / 2 - std::size(rows[0]) / 2, ' ')
+                      << row << std::endl;
         }
 
         std::this_thread::sleep_for(100ms);

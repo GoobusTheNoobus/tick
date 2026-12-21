@@ -4,6 +4,7 @@
 constexpr char ENTER_ALT_TERMINAL[]{"\033[?1049h"};
 constexpr char EXIT_ALT_TERMINAL[]{"\033[?1049l"};
 constexpr char CLEAR_TERMINAL[]{"\033[2J\033[H"};
+constexpr char CLEAR_SCROLLBACK[]{"\033[3J"};
 
 inline volatile std::sig_atomic_t interrupted = 0;
 
