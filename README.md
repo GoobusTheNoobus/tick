@@ -33,6 +33,7 @@ This should build into `build/tick`.
 The basic usage format is this: `tick <minutes> [OPTIONS]`.
 
 | **Options** | **Descriptions** |
+| --- | --- |
 | --help, -h | print a help message |
 | --version, -v | print the version |
 
