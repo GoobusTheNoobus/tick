@@ -7,6 +7,7 @@
 #include <string>
 #include <sys/ioctl.h>
 #include <thread>
+#include <unistd.h>
 #include <vector>
 
 using namespace std::chrono_literals;
